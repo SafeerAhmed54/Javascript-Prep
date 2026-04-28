@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --bg: #0d0f14;
+  --bg2: #13151c;
+  --bg3: #1a1d27;
+  --surface: #1e2130;
+  --surface2: #252a3a;
+  --border: #2a2f42;
+  --border2: #363d57;
+  --green: #4af08a;
+  --green-dim: #1a3d2a;
+  --yellow: #f5d547;
+  --yellow-dim: #3a3210;
+  --red: #ff6b6b;
+  --red-dim: #3a1515;
+  --blue: #5b9cf6;
+  --blue-dim: #1a2a4a;
+  --purple: #c084fc;
+  --purple-dim: #2a1540;
+  --orange: #fb923c;
+  --teal: #2dd4bf;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated gradient background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(74, 240, 138, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(91, 156, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(192, 132, 252, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 60% 90%, rgba(45, 212, 191, 0.1) 0%, transparent 50%);
+  animation: gradientShift 15s ease infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1) rotate(5deg);
+  }
+}
+
+/* Grid overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74, 240, 138, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 240, 138, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--green), var(--teal));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2bcc68, var(--teal));
+}
+
+/* Glow effects */
+.glow-green {
+  box-shadow: 0 0 30px rgba(74, 240, 138, 0.4);
+}
+
+.glow-blue {
+  box-shadow: 0 0 30px rgba(91, 156, 246, 0.4);
+}
+
+.glow-purple {
+  box-shadow: 0 0 30px rgba(192, 132, 252, 0.4);
+}
+
+/* Scanline effect */
+.scanline {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(74, 240, 138, 0.02) 2px,
+    rgba(74, 240, 138, 0.02) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: scan 8s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(50px);
+  }
 }

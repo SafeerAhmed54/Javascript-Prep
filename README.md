@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JS Interview Prep — Interactive Learning Platform
+
+An interactive Next.js application for mastering JavaScript interview concepts with detailed explanations, real-world examples, and practice questions.
+
+## Features
+
+✅ **10 Core JavaScript Topics** with detailed coverage:
+- Closure
+- Hoisting  
+- Event Loop
+- Promises
+- Async/Await
+- this Keyword
+- call/apply/bind
+- Prototype Chain
+- Execution Context
+- Call Stack
+
+✅ **Three-Layer Learning Approach**:
+1. **Definition** - Technical explanation
+2. **Layman's Example** - Easy-to-understand analogy
+3. **Real-World Use Cases** - Practical applications
+
+✅ **25+ Interview Questions** with detailed answers
+
+✅ **Progress Tracking** - Automatically saves viewed topics to localStorage
+
+✅ **Interactive UI**:
+- Search and filter topics by category
+- Click topics to view detailed explanations
+- Expandable Q&A sections
+- Terminal-inspired dark theme with grid background
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+js-interview-prep/
+├── app/
+│   ├── globals.css       # Global styles with custom CSS variables
+│   ├── layout.tsx        # Root layout
+│   └── page.tsx          # Main page with topic grid
+├── components/
+│   ├── TopicCard.tsx     # Topic card component
+│   └── TopicDetail.tsx   # Detailed topic view with Q&A
+├── data/
+│   ├── topics.ts         # Topic definitions and explanations
+│   └── questions.ts      # Interview questions database
+└── package.json
+```
 
-## Learn More
+## Adding New Topics
 
-To learn more about Next.js, take a look at the following resources:
+Edit `data/topics.ts`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```typescript
+{
+  id: 'your_topic',
+  name: 'Your Topic Name',
+  cat: 'core', // or 'async', 'dom', 'advanced', 'es6'
+  definition: 'Technical explanation...',
+  laymanExample: 'Easy analogy...',
+  realWorldUse: 'Practical applications...'
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Adding Questions
 
-## Deploy on Vercel
+Edit `data/questions.ts`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```typescript
+your_topic: [
+  { 
+    q: 'Your question?', 
+    diff: 'easy', // or 'med', 'hard'
+    a: 'Detailed answer...' 
+  }
+]
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tech Stack
+
+- **Next.js 15** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Utility-first styling
+- **Custom CSS Variables** - Terminal-inspired theme
+
+## Design Philosophy
+
+- **Minimal & Fast** - No heavy dependencies
+- **Developer-Focused** - Terminal aesthetic, monospace fonts
+- **Progressive Learning** - From simple analogies to technical depth
+- **Interview-Ready** - Real questions with comprehensive answers
+
+## Future Enhancements
+
+- [ ] Add more topics (40+ total planned)
+- [ ] Code playground for testing concepts
+- [ ] Spaced repetition quiz mode
+- [ ] Export progress as PDF
+- [ ] Dark/light theme toggle
+- [ ] Search within topic content
+
+## License
+
+MIT
