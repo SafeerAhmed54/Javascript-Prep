@@ -20,8 +20,8 @@ export interface Topic {
   definition: string;
   laymanExample: string;
   realWorldUse: string;
-  codeExamples: CodeExample[];
-  tasks: Task[];
+  codeExamples?: CodeExample[];
+  tasks?: Task[];
 }
 
 export const TOPICS: Topic[] = [
