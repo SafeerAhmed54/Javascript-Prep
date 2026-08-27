@@ -1,5 +1,4 @@
 'use client';
-
 import { motion } from 'framer-motion';
 import { FaFire, FaChartLine, FaQuestionCircle } from 'react-icons/fa';
 
@@ -44,7 +43,7 @@ export default function Header({ stats }: HeaderProps) {
                 animate={{ x: ['-100%', '200%'] }}
                 transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
               />
-              <span className="relative z-10">JS</span>
+              <img src={"/logo.png"} className="relative z-10" />
             </motion.div>
             <div>
               <h1 className="text-xl font-bold leading-tight">
